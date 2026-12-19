@@ -511,44 +511,40 @@ body {
 .info-all {
     background-color: var(--niceblue);
     height: fit-content;
-    width: 100vw;
+    width: 100%;
 }
 
 .fact {
     gap: 0px;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    padding-block: clamp(3rem, 6vw, 7rem);
     display: grid;
     grid-template-columns: 1fr 0fr;
-    border-bottom: 1px solid var(--nicegrey);
     overflow: hidden;
     transition: grid-template-columns 0.5s ease-in-out, background-color 0.5s linear;
-    padding-bottom: 300px;
-    margin-bottom:-300px;
 }
 .fact.is-visible {
-    grid-template-columns: 2fr 5fr;
+    grid-template-columns: 1fr 2fr;
     background-color: var(--nicewhite);
 }
 
 .fact-text {
     min-width: 0; 
     display: grid;
-    grid-template-rows: auto auto auto;
+    justify-items: center;
     align-content: center;
-    justify-content: center;
 }
 .fact-title-top {
     font-family: var(--font-big);
     color:var(--nicewhite);
-    font-size: 160px;
+    font-size: min(9vw, 10rem);
     text-align: center;
     transition: color 0.5s linear;
     margin: 0;
 }
 .fact-title-bot {
     font-family: var(--font-big);
-    font-size: 40px;
+    font-size: min(4vw, 4rem);
     text-align: center;
     color:var(--nicewhite);
     transition: color 0.5s linear;
@@ -565,13 +561,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%;
-    width:100%;
+    min-width: 0;
+    overflow: hidden;
 }
 .fact-img {
     position: relative;
-    width: 90%;
-    height: 80%;
+    /* Reserve the photo's final height while its grid column opens. */
+    flex: 0 0 60vw;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: 1rem;
 }
@@ -581,28 +578,6 @@ body {
     object-fit: cover;
 }
 
-@media (max-width: 768px) {
-    .fact.is-visible {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-    }
-    .fact-title-top {
-        font-size: 96px;
-        margin-top: 96px;
-    }
-    .fact-title-bot {
-        font-size: 48px;
-    }
-    .fact-text {
-        height: fit-content;
-    }
-    .fact-image {
-        margin:0;
-    }
-
-    
-}
-
 .about-pic {
     display: flex;
     flex-direction: column;
@@ -610,16 +585,15 @@ body {
     justify-content:flex-start;
     position: relative;
     height: fit-content;
-    width: 100vw;
+    width: 100%;
     z-index: 22;
     background-color: var(--nicewhite);
 
+    /* Cover fractional-pixel seams over the blue background. */
+    margin-top: -1px;
     margin-bottom: -200px;
+    padding-top: clamp(1.5rem, 3vw, 3rem);
     padding-bottom: 300px;
-
-    animation: moveup ease-out both;
-    animation-timeline: view();
-    animation-range: 0% 50%;
 }
 .inform {
     display: flex;
@@ -635,7 +609,7 @@ body {
 
 .thepic {
     width:65%;
-    height: 80vh;
+    aspect-ratio: 3 / 2;
     z-index: inherit;
     border-radius: 1rem;
     align-self: flex-start;
@@ -659,13 +633,13 @@ body {
     align-self: center;
     text-align: center;
     h1 {
-        font-size: 100px;
+        font-size: min(4.6vw, 5rem);
         color: var(--niceblack);
         font-family: var(--font-big);
         margin:0;
     }
     h2 {
-        font-size: 50px;
+        font-size: min(2.8vw, 3rem);
         color: var(--niceblue);
         font-family: var(--font-big);
         margin:0;
@@ -677,23 +651,32 @@ body {
 }
 
 @media (max-width: 768px) {
-  .inform {
-    flex-direction: column; 
-  }
-  .thepic {
-    width:100%;
-    align-self: center;
-    img {
+    .fact, .fact.is-visible {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .fact-img {
+        flex-basis: 90%;
+    }
+    .fact-title-top {
+        font-size: min(22vw, 7rem);
+    }
+    .fact-title-bot {
+        font-size: min(11vw, 3.5rem);
+    }
+    .inform {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .thepic, .thetext {
         width: 100%;
     }
-  }
-  .thetext {
-    margin-top: 30px;
-    width: 80%;
-    h1 {
-        font-size: 50px;
+    .thetext h1 {
+        font-size: min(13vw, 4.5rem);
     }
-  }
+    .thetext h2 {
+        font-size: min(8vw, 2.75rem);
+    }
 }
 
 .wow {
@@ -717,16 +700,17 @@ body {
     flex-direction: column;
     justify-content: flex-end; 
     align-items: center;
-    padding-top: 150px;
+    padding-top: clamp(3rem, 8vw, 9rem);
+    gap: 1em;
 
     h1 {
         font-family: var(--font-big);
-        font-size: 7vw;
+        font-size: min(9vw, 7rem);
         color: var(--nicewhite);
         text-align: center;
         justify-self: center;
         line-height: 1;
-        margin:0;
+        margin: 0 0 0.2em;
         animation: appear ease-in both;
         animation-timeline: view();
         animation-range:  20%  50%;
@@ -734,12 +718,11 @@ body {
     p {
         font-family: var(--font-small);
         color:var(--nicewhite);
-        font-size: 18px;
-        justify-self: center;
-        align-self: center;
-        margin:20px;
-        width: 80%;
-        text-align: center;
+        font-size: clamp(1rem, 1.5vw, 1.125rem);
+        line-height: 1.55;
+        margin: 0;
+        width: min(90%, 65ch);
+        text-wrap: pretty;
 
         animation: appear ease-in both;
         animation-timeline: view();
@@ -768,101 +751,63 @@ body {
 }
 
 .cars {
-    z-index: inherit;
-
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-
-    width:96%;
-    height:fit-content;
-    position: relative;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 2rem);
+    width: 96%;
 }
-
 
 .car-container {
-    position: relative;
-    z-index: inherit;
-    height: 80vh;
-    flex: 1;
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-
+    gap: clamp(1rem, 2vw, 2rem);
     color: var(--nicewhite);
-    padding: 25px;
+    padding: clamp(1rem, 2vw, 2rem);
     border-radius: 1rem;
     border: solid 2px var(--nicewhite);
-    
+
     animation: appear ease-in both;
     animation-timeline: view();
-    animation-range:  10%  30%;
-
-    h1 {
-        font-family: var(--font-big);
-        font-size: 48px;
-        line-height: 1;
-        margin: 0;
-        width: 96%;
-        
-    }
-
-    p {
-        font-family: var(--font-small);
-        font-size: 18px;
-        margin-top: -10px;
-        text-align: justify;
-        max-width: 96%;
-    }
-    
+    animation-range: 10% 30%;
 }
 
-
-.car-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    gap:0;
-    height:100px;
-    width: 100%;
+.car-text h1 {
+    font-family: var(--font-big);
+    font-size: min(12cqw, 4rem);
+    line-height: 1;
+    min-height: 2em;
+    display: grid;
+    align-content: center;
+    margin: 0;
 }
 
 .pic {
-    position: relative;
-    height: 80%;
-    width: 100%;
+    aspect-ratio: 4 / 5;
     border-radius: 1rem;
     overflow: hidden;
 }
+
 .pic img {
-    position: relative;
+    display: block;
     height: 100%;
     width: 100%;
     object-fit: cover;
-}
-.gp-pic img {
-    height:150%;
-    width:150%;
-    transform: translateX(-200px) translateY(-150px);
-}
-@media (max-width: 768px) {
-  .cars {
-    flex-direction: column; 
-  }
-  .gp-pic img {
-    transform: translateX(0) translateY(0);
-    object-fit: cover;
-    height: 100%;
-    width: 100%;
-  }
-  .pic {
-    height: 200px;
-  }
 }
 
+@media (max-width: 768px) {
+    .cars {
+        grid-template-columns: 1fr;
+        width: 90%;
+        max-width: 32rem;
+    }
+    .car-text h1 {
+        min-height: 0;
+    }
+    .pic {
+        aspect-ratio: 3 / 2;
+    }
+}
 
 .circle {
     width: 300px;
@@ -993,6 +938,7 @@ body {
 .spons-icons {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     flex-direction: row;
     align-items: center;
     gap: 20px;

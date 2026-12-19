@@ -157,6 +157,6 @@ createRevealObserver('.pj', {
 });
 
 createRevealObserver('.fact', {
-  threshold: 0.5,
+  threshold: 0.2,
   rootMargin: '0px 0px -10% 0px'
 });
