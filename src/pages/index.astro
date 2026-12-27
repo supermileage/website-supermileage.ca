@@ -1,0 +1,141 @@
+---
+import Site from "../layouts/Site.astro";
+import Sponsors from "../components/Sponsors.astro";
+import { team, vehicles } from "../data/team";
+---
+
+<Site
+  title="In the pursuit of efficiency"
+  description="Meet UBC Supermileage, a student engineering team building gasoline, hydrogen and electric vehicles in Vancouver."
+>
+  <section class="hero">
+    <video
+      aria-hidden="true"
+      muted
+      playsinline
+      loop
+      preload="none"
+      poster="/workshop.webp"
+      src="/supermileage_banner_video.mp4"
+    ></video>
+    <div class="heroText">
+      <h1>
+        In the pursuit of
+        <br />
+        <strong>Efficiency</strong>
+      </h1>
+    </div>
+  </section>
+  <section class="blue text-center" id="mission">
+    <div class="wrap">
+      <h2>Our mission</h2>
+      <p>
+        At UBC Supermileage, we design and build some of the most efficient
+        vehicles in the world. We once held the world record for gasoline
+        efficiency. We’re working to win it back.
+      </p>
+      <a class="btn" href="/about">
+        Our story ↗
+      </a>{" "}
+      <a class="btn outline-btn" href="/join">
+        Join us ↗
+      </a>
+    </div>
+  </section>
+  <div class="wrap stats">
+    <div>
+      <h2>
+        <strong aria-label={team.members}><span aria-hidden="true" data-count>{team.members}</span></strong> Members
+      </h2>
+      <img
+        src="/team-gasoline-alley.webp"
+        alt="The team with its vehicles at Gasoline Alley"
+      />
+    </div>
+    <div>
+      <img
+        src="/team-shell-eco-marathon.webp"
+        alt="Team members celebrating at Shell Eco-marathon"
+      />
+      <h2>
+        Ranked first <strong aria-label={team.wins + " times"}><span aria-hidden="true" data-count>{team.wins}</span> times</strong>
+      </h2>
+    </div>
+  </div>
+  <section class="dark round">
+    <div class="wrap">
+      <h2 class="text-center">
+        The
+        <br />
+        competition
+      </h2>
+      <p class="mx-auto text-center">
+        At Shell Eco-marathon, teams compete to travel the farthest on the least
+        energy. Our three cars take on that challenge with three different
+        powertrains.
+      </p>
+      <div class="cars">
+        {vehicles.map((v) => (
+          <a href={"/vehicles#" + v.id}>
+            <img src={"/" + v.photo} alt="" loading="lazy" />
+            <div class="vehicle-caption">
+              <span class="font-bold uppercase tracking-wider">{v.category}</span>
+              <h3>{v.name}</h3>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 20 20 4M5 4h15v15" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Sponsors compact />
+  <section class="blue text-center">
+    <div class="wrap">
+      <h2>Get involved</h2>
+      <a class="btn" href="/join">
+        Join the team ↗
+      </a>{" "}
+      <a class="btn outline-btn" href="/sponsors">
+        Sponsor us ↗
+      </a>
+    </div>
+  </section>
+  <script>
+    import { gsap } from "gsap";
+
+    const video = document.querySelector("video")!;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.play().catch(() => {});
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+          const el = entry.target;
+          observer.unobserve(el);
+          const final = el.getAttribute("data-count")!;
+          const end = parseInt(final, 10);
+          const suffix = final.replace(/^\d+/, "");
+          const counter = { value: 0 };
+          gsap.to(counter, {
+            value: end,
+            duration: end < 10 ? 1.1 : 1.5,
+            ease: end < 10 ? "power1.out" : "power2.out",
+            onUpdate() {
+              const next = Math.floor(counter.value) + suffix;
+              if (el.textContent !== next) el.textContent = next;
+            },
+            onComplete() { el.textContent = final; },
+          });
+        }
+      }, { threshold: 0.5 });
+      document.querySelectorAll("[data-count]").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        const final = el.textContent!.trim();
+        el.setAttribute("data-count", final);
+        el.textContent = final.replace(/^\d+/, "0");
+        observer.observe(el);
+      });
+    }
+  </script>
+</Site>

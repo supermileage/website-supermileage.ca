@@ -1,0 +1,26 @@
+{
+  "name": "ubc-supermileage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --plugin prettier-plugin-astro --write src"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@fontsource/special-gothic-expanded-one": "^6.0.0",
+    "@tailwindcss/vite": "4",
+    "astro": "^6.0.0",
+    "gsap": "3",
+    "lenis": "^1.3.0",
+    "tailwindcss": "4"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "vite": "^7.3.8"
+  },
+  "packageManager": "pnpm@8.14.3"
+}

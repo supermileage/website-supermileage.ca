@@ -1,0 +1,46 @@
+---
+import Site from "../../layouts/Site.astro";
+---
+
+<Site
+  title="Division quiz"
+  description="Try the UBC Supermileage division matching quiz."
+>
+  <section class="blue quiz">
+    <div class="wrap" aria-live="polite">
+      <div id="quiz-home">
+        <span class="tag">Division quiz</span>
+        <h1>Find your team</h1>
+        <p>
+          Take our just-for-fun quiz to get a division suggestion. Your result
+          won’t affect your application.
+        </p>
+        <button class="btn" id="start-btn">
+          Start quiz →
+        </button>
+      </div>
+      <div class="hidden" id="quiz">
+        <span class="tag" id="progress"></span>
+        <h2 id="question" tabindex="-1"></h2>
+        <div id="options"></div>
+      </div>
+      <div class="hidden" id="result-container">
+        <span class="tag">Your match</span>
+        <h2 id="result-type" tabindex="-1"></h2>
+        <p id="result-desc"></p>
+        <a class="btn" id="match" href="/divisions">
+          Meet your division ↗
+        </a>{" "}
+        <a class="btn outline-btn" href="/join/quiz">
+          Retake quiz
+        </a>{" "}
+        <a class="btn outline-btn" href="/join">
+          How to join
+        </a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import "../../quiz.js";
+  </script>
+</Site>

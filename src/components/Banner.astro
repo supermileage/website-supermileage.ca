@@ -1,0 +1,12 @@
+---
+const { title, image, label } = Astro.props;
+---
+
+<section class="banner">
+  <img src={"/" + image} alt="" fetchpriority="high" />
+  <div class="wrap">
+    <span class="tag">{label}</span>
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</section>

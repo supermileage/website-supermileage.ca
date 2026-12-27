@@ -1,0 +1,34 @@
+{
+  "Platinum": {
+    "dff": "Daniel Family Foundation",
+    "ubc-paf": "UBC Professional Activities Fund"
+  },
+  "Gold": {
+    "transoft-solutions": "Transoft Solutions",
+    "infrastructure-safety-solutions": "Infrastructure Safety Solutions"
+  },
+  "Silver": {
+    "ubc-mech": "UBC Mechanical Engineering",
+    "sccbc": "Sports Car Club of British Columbia",
+    "ubc-ams": "AMS of UBC",
+    "solas-energy": "Solas Energy",
+    "zaber": "Zaber"
+  },
+  "Bronze": {
+    "shell": "Shell",
+    "htec": "HTEC",
+    "ubc-walter-gage": "Walter H. Gage Memorial Fund",
+    "ubc-ece": "UBC Electrical and Computer Engineering",
+    "horizon-educational": "Horizon Educational"
+  },
+  "Select": {
+    "sae-bc": "SAE British Columbia",
+    "core-tools": "Core Tools",
+    "cnc-manutech": "CNC Manutech",
+    "avl": "AVL",
+    "enepaq": "Enepaq",
+    "hy-fcell": "hy-fcell",
+    "harbour-chandler": "Harbour Chandler",
+    "win-source-electronics": "Win Source Electronics"
+  }
+}

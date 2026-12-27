@@ -1,0 +1,50 @@
+---
+import Site from "../layouts/Site.astro";
+import { vehicles } from "../data/team";
+---
+
+<Site
+  title="Vehicles"
+  description="Explore UBC Supermileage’s Urban, Gas Prototype and Fuel Cell Prototype vehicles."
+>
+  <section class="blue">
+    <div class="wrap">
+      <span class="tag">Shell Eco-marathon</span>
+      <h1>Vehicles</h1>
+      <div class="directory my-8 flex flex-wrap gap-[0.6rem] max-[781px]:text-[0.88rem]">
+        {vehicles.map((v) => (
+          <a href={"#" + v.id}>{v.category} ↓</a>
+        ))}
+      </div>
+    </div>
+  </section>
+  {vehicles.map((v, i) => (
+    <section id={v.id} class:list={[{ dark: i === 1 }]}>
+      <div class="wrap split">
+        <img
+          class="machine"
+          src={"/" + v.photo}
+          alt={v.name + " – " + v.category}
+        />
+        <div>
+          <span class="tag">
+            {v.category}
+          </span>
+          <h2>{v.name}</h2>
+          <p>{v.text}</p>
+          <hr />
+          <span class="font-bold">Powertrain · {v.power} {v.powerDetail}</span>
+        </div>
+      </div>
+    </section>
+  ))}
+</Site>
+
+<style>
+  .split h2 {
+    font-size: min(4.1vw, 4.1rem);
+  }
+  @media (max-width: 780px) {
+    .split h2 { font-size: 8vw; }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import Site from "../../layouts/Site.astro";
+import Banner from "../../components/Banner.astro";
+import { team } from "../../data/team";
+---
+
+<Site
+  title="Join us"
+  description="Find your division and learn how to apply to UBC Supermileage."
+>
+  <Banner
+    title="Join us"
+    image="team-gasoline-alley.webp"
+    label={
+      team.application ? "Applications open" : "Applications currently closed"
+    }
+  >
+    {team.application && (
+      <a href={team.application} class="btn">
+        Apply now ↗
+      </a>
+    )}
+    <a class="btn" href="/join/quiz">
+      Find your division ↗
+    </a>
+  </Banner>
+  <div class="wrap">
+    <h2>How to apply</h2>
+    <p>
+      Want to design a circuit board, lay up carbon fibre or test an engine?
+      Join a division and see your work through from the first sketch to track
+      testing.
+    </p>
+    {[
+      [
+        "Choose a division",
+        "Explore the projects that interest you. You can apply to more than one division.",
+      ],
+      [
+        "Apply",
+        "When recruitment opens, use the form on this page to answer the questions for each division you choose.",
+      ],
+      [
+        "Interview",
+        "Shortlisted applicants meet with the team. We send offers by email after interviews.",
+      ],
+    ].map(([name, text], i) => (
+      <div class="line">
+        <h2>0{i + 1}</h2>
+        <div>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </div>
+      </div>
+    ))}
+    <a class="btn" href="/divisions">
+      Explore divisions ↗
+    </a>
+  </div>
+  <section class="blue">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Do I need to take the quiz?</summary>
+        <p>Yes! With eleven divisions to choose from, we figured you might need a little magic. <a href="/join/quiz">Let’s get you sorted.</a></p>
+      </details>
+      <details>
+        <summary>Where can I find application dates?</summary>
+        <p>
+          Check the top of this page for recruitment status. Contact the team
+          for upcoming deadlines or information sessions.
+        </p>
+      </details>
+      <details>
+        <summary>Who can I ask about joining?</summary>
+        <p>
+          Email <a href={"mailto:" + team.contact}>{team.contact}</a> with your
+          questions.
+        </p>
+      </details>
+    </div>
+  </section>
+</Site>

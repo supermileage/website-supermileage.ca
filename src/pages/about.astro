@@ -1,0 +1,63 @@
+---
+import Site from "../layouts/Site.astro";
+import Banner from "../components/Banner.astro";
+import { team } from "../data/team";
+---
+
+<Site
+  title="About"
+  description="From six students to a world record. Discover the history of UBC Supermileage."
+>
+  <Banner
+    title="Our story"
+    label="About the team"
+    image="team-gasoline-alley.webp"
+  />
+  <section class="wrap">
+    {[
+      [
+        team.founded,
+        "Six students",
+        "UBC engineering students Rob Mahaffey and Brian Jung founded Supermileage to compete in SAE Supermileage. Six students handled everything from fundraising to final assembly. The team went on to finish first four years in a row.",
+      ],
+      [
+        2006,
+        "3,145 MPG",
+        "In 2006 we set a team record of 3,145 miles per gallon. One of our gasoline vehicles held a world efficiency record for five consecutive years.",
+      ],
+      [
+        "Today",
+        team.members + " members",
+        "Our work now spans custom engine blocks, electric motor controllers and carbon fibre aeroshells. Students take designs from classroom theory to the workshop and out onto the track.",
+      ],
+    ].map(([year, title, text]) => (
+      <div class="line">
+        <h2>{year}</h2>
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      </div>
+    ))}
+    <a class="btn" href="/divisions">
+      Meet the divisions ↗
+    </a>
+  </section>
+  <section class="blue">
+    <div class="wrap split">
+      <img src="/team-shell-eco-marathon.webp" alt="The team at Shell Eco-marathon" />
+      <div>
+        <h2>Race day</h2>
+        <p>
+          At Shell Eco-marathon, every car must pass technical inspection before
+          it can compete. Teams race within their vehicle class and energy
+          category. The goal is to complete the course within the time limit
+          while using as little energy as possible.
+        </p>
+        <a href="/vehicles" class="btn">
+          See the cars ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</Site>

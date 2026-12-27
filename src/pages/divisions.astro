@@ -1,0 +1,48 @@
+---
+import Site from "../layouts/Site.astro";
+import Banner from "../components/Banner.astro";
+import divisions from "../data/divisions.json";
+---
+
+<Site
+  title="Divisions"
+  description="Meet the engineering divisions behind UBC Supermileage and find your team."
+>
+  <Banner
+    title="Divisions"
+    image="workshop.webp"
+    label={divisions.length + " teams · One mission"}
+  >
+    <a class="btn" href="/join/quiz">
+      Take the division quiz ↗
+    </a>
+  </Banner>
+  <div class="wrap">
+    {divisions.map((d) => (
+      <section id={d.id} class="division">
+        <h2>{d.name}</h2>
+        <div class:list={[{ split: d.images.length }]}>
+          <div>
+            {d.text.map((t) => (
+              <p>{t}</p>
+            ))}
+          </div>
+          {d.images.length > 0 && (
+            <div class="gallery">
+              {d.images.map((img, n) => (
+                <img
+                  loading="lazy"
+                  src={"/" + img}
+                  alt={d.name + " project " + (n + 1)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+    <a class="btn" href="/join">
+      How to join ↗
+    </a>
+  </div>
+</Site>

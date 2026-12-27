@@ -1,0 +1,50 @@
+---
+import Site from "../layouts/Site.astro";
+import Banner from "../components/Banner.astro";
+import Sponsors from "../components/Sponsors.astro";
+import { team } from "../data/team";
+---
+
+<Site
+  title="Sponsors"
+  description="Support UBC Supermileage through funding, equipment, manufacturing and engineering expertise."
+>
+  <Banner title="Partner with us" label="Sponsorship" image="team-shell-eco-marathon.webp">
+    <a class="btn" href={team.package} target="_blank">
+      2026–27 sponsor package ↗
+    </a>{" "}
+    <a class="btn outline-btn" href="#partners">
+      Our sponsors ↓
+    </a>
+  </Banner>
+  <section class="blue">
+    <div class="wrap split">
+      <div>
+        <h2>Your impact</h2>
+        <p>
+          Every car starts with a student design. Your support gives us the
+          materials, software and machine time to turn those designs into
+          working vehicles.
+        </p>
+        <p>
+          Fund a build, supply components, or share your engineering expertise.
+          We’d love to talk about how your organization could work with our
+          students and be recognized on the team.
+        </p>
+        <a
+          class="btn"
+          href={
+            "mailto:" + team.sponsors + "?subject=Supermileage%20partnership"
+          }
+        >
+          Contact the team ↗
+        </a>
+      </div>
+      <img
+        src="/workshop.webp"
+        alt="Students working on a vehicle in the UBC workshop"
+      />
+    </div>
+  </section>
+  <Sponsors />
+</Site>
